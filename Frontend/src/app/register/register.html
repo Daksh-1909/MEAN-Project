@@ -1,22 +1,31 @@
-<div class="container">
-  <h2>Register</h2>
+<div class="auth-page">
+  <main class="auth-card">
+    <div class="brand">MyApp</div>
+    <h2 class="auth-title">Create account</h2>
+    <p class="auth-sub">Start your journey with a simple, secure account</p>
 
-  <div class="form-group">
-    <label>Name</label>
-    <input type="text" [(ngModel)]="registerObj.name" placeholder="Enter your name" />
-  </div>
+    <div class="auth-form">
+      <div class="form-group">
+        <label>Name
+          <input type="text" [(ngModel)]="registerObj.name" placeholder="Your full name" />
+        </label>
+      </div>
 
-  <div class="form-group">
-    <label>Email</label>
-    <input type="email" [(ngModel)]="registerObj.email" placeholder="Enter your email" />
-  </div>
+      <div class="form-group">
+        <label>Email
+          <input type="email" [(ngModel)]="registerObj.email" placeholder="name@company.com" />
+        </label>
+      </div>
 
-  <div class="form-group">
-    <label>Password</label>
-    <input type="password" [(ngModel)]="registerObj.password" placeholder="Enter password" />
-  </div>
+      <div class="form-group">
+        <label>Password
+          <input type="password" [(ngModel)]="registerObj.password" placeholder="Choose a strong password" />
+        </label>
+      </div>
 
-  <button (click)="onRegister()">Register</button>
+      <button class="btn btn-primary" (click)="onRegister()">Create account</button>
 
-  <p>Already have an account? <a href="/login">Login here</a></p>
+      <p class="form-footer">Already have an account? <a href="/login">Sign in</a></p>
+    </div>
+  </main>
 </div>

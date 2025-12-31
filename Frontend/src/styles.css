@@ -1,25 +1,280 @@
-/* You can add global styles to this file, and also import other style files */
-.container {
-  width: 300px;
-  margin: 50px auto;
-  padding: 20px;
-  border: 1px solid #ccc;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --muted: #6b7280;
+  --muted-2: #9ca3af;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(16,24,40,0.08);
+  --glass: rgba(255,255,255,0.7);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: #0f172a;
+}
+
+/* Auth page layout */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 16px;
+} 
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--primary-600);
+  letter-spacing: 0.2px;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.auth-title {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #0b1220;
+}
+
+.auth-sub {
+  margin: 0 0 18px 0;
+  color: var(--muted-2);
+  font-size: 14px;
+}
+
+.auth-form .form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
   border-radius: 10px;
-  text-align: center;
-  font-family: Arial, sans-serif;
+  border: 1px solid rgba(15,23,42,0.06);
+  background: var(--surface);
+  color: #0b1220;
+  font-size: 14px;
+  transition: box-shadow 150ms ease, border-color 150ms ease, transform 80ms ease;
 }
-input {
-  width: 90%;
-  padding: 8px;
-  margin: 10px 0;
+
+input::placeholder {
+  color: #cbd5e1;
 }
-button {
-  background-color: #28a745;
-  color: white;
-  padding: 10px 20px;
-  border: none;
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(37,99,235,0.08);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
+  border: none;
+  width: 100%;
+  transition: transform 100ms ease, box-shadow 100ms ease;
 }
-button:hover {
-  background-color: #218838;
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-600));
+  color: white;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
 }
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.form-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover { text-decoration: underline; }
+
+/* Small utility */
+.text-muted { color: var(--muted); }
+
+@media (max-width: 480px) {
+  .auth-card { padding: 20px; border-radius: 10px; }
+  .auth-title { font-size: 20px; }
+}
+
+/* Site header and hero */
+.site-header { position: sticky; top: 0; z-index: 30; background: transparent; padding: 12px 16px; }
+.site-header .container { position: relative; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-header .brand { font-weight: 700; color: var(--primary-600); font-size: 18px; text-decoration: none; }
+.nav { display: flex; gap: 10px; align-items: center; }
+.nav a { color: var(--muted); padding: 8px 10px; border-radius: 8px; font-weight: 600; }
+.nav a:hover { color: #0b1220; }
+.nav .btn-primary.small { padding: 8px 12px; font-size: 14px; }
+.mobile-toggle { display: none; background: transparent; border: none; font-size: 20px; cursor: pointer; }
+
+/* Mobile nav (slide/fade) */
+.mobile-nav {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 12px;
+  right: 12px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+  transform-origin: top;
+  opacity: 0;
+  transform: translateY(-6px) scale(.99);
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 20;
+}
+.mobile-nav[data-open="true"] {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.mobile-nav a { display: block; padding: 10px 12px; color: var(--muted); border-radius: 8px; font-weight: 600; }
+.mobile-nav a:hover { color: #071030; background: rgba(15,23,42,0.02); }
+.mobile-nav .btn { width: auto; padding: 8px 12px; }
+
+/* Backdrop overlay (dim-to-black with optional blur) */
+@keyframes fadeBackdrop {
+  from { background: rgba(2,6,23,0); opacity: 0; }
+  to   { background: rgba(2,6,23,0.72); opacity: 1; }
+}
+
+.mobile-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  z-index: 18;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.mobile-backdrop[data-open="true"] {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  animation: fadeBackdrop 240ms cubic-bezier(.16,.84,.36,1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav { transition: none !important; transform: none !important; opacity: 1 !important; display: block !important; }
+  .mobile-backdrop { animation: none !important; transition: none !important; opacity: 1 !important; display: block !important; pointer-events: auto !important; backdrop-filter: none !important; background: rgba(2,6,23,0.6) !important; }
+}
+.hero { padding: 56px 16px; }
+.hero .hero-content { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; text-align: left; padding: 40px 24px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.85)); box-shadow: var(--shadow); }
+.hero h1 { margin: 0; font-size: 34px; line-height: 1.05; color: #071030; }
+.hero .subtitle { margin: 0; color: var(--muted-2); font-size: 16px; }
+.cta { display: flex; gap: 12px; margin-top: 8px; }
+.btn.ghost { background: transparent; border: 1px solid rgba(15,23,42,0.06); color: var(--primary-600); }
+
+@media (max-width: 768px) {
+  .hero .hero-content { padding: 28px; }
+  .hero h1 { font-size: 26px; text-align: center; }
+  .hero .subtitle { text-align: center; }
+  .nav { display: none; }
+  .mobile-toggle { display: block; }
+  .site-header .container { padding: 0 8px; }
+  .hero { padding: 40px 12px; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: 22px; }
+  .cta { flex-direction: column; }
+  .btn { width: 100%; }
+}
+
+/* --- Small, accessible animations (hero entrance, nav & CTA) --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px) scale(.996); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Animate the hero children with a short stagger */
+.hero .hero-content > h1,
+.hero .hero-content .subtitle,
+.hero .hero-content .cta {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 480ms cubic-bezier(.16,.84,.36,1) forwards;
+}
+.hero .hero-content > h1 { animation-delay: 100ms; }
+.hero .hero-content .subtitle { animation-delay: 220ms; }
+.hero .hero-content .cta { animation-delay: 340ms; }
+
+/* Slight emphasis on heading (subtle scale on reveal) */
+.hero .hero-content > h1 { will-change: transform, opacity; }
+
+/* Brand entrance */
+.site-header .brand {
+  opacity: 0;
+  transform: translateY(-6px) scale(.996);
+  animation: fadeUp 360ms cubic-bezier(.16,.84,.36,1) 60ms forwards;
+}
+
+/* Subtle link / button micro-interactions */
+.nav a { transition: color 160ms ease, transform 160ms ease; }
+.nav a:hover { transform: translateY(-2px); color: #071030; }
+.btn-primary { transition: transform 160ms ease, box-shadow 160ms ease; }
+.btn-primary:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 30px rgba(37,99,235,0.16); }
+
+/* CTA focus visible */
+.btn:focus-visible { outline: 3px solid rgba(37,99,235,0.14); outline-offset: 2px; border-radius: 10px; }
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-content > h1,
+  .hero .hero-content .subtitle,
+  .hero .hero-content .cta,
+  .site-header .brand,
+  .nav a,
+  .btn { animation: none !important; transition: none !important; transform: none !important; }
+}
+
